@@ -13,7 +13,7 @@ set -e
 # Configuration
 INSTALL_DIR="${ROO_INSTALL_DIR:-$HOME/.roo/cli}"
 BIN_DIR="${ROO_BIN_DIR:-$HOME/.local/bin}"
-REPO="RooCodeInc/Roo-Code"
+REPO="paulwalsh-1212/Paper-Mate"
 MIN_NODE_VERSION=20
 
 # Color output (only if terminal supports it)
