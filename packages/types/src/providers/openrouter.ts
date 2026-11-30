@@ -87,4 +87,6 @@ export const OPEN_ROUTER_REASONING_BUDGET_MODELS = new Set([
 	// even though `OPEN_ROUTER_REQUIRED_REASONING_BUDGET_MODELS` takes precedence.
 	"anthropic/claude-3.7-sonnet:thinking",
 	"google/gemini-2.5-flash-preview-05-20:thinking",
+	"deepseek/deepseek-v4.1-flash",
+	"moonshotai/kimi-k3.1-pro",
 ])
