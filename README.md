@@ -2,9 +2,12 @@
   <a href="https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>  
 </p>
 
-# Roo Code
+
+# Papermate
 
 > Your AI-Powered Dev Team, Right in Your Editor
+
+*Papermate is an active community continuation and fork of [Roo Code](https://github.com/RooCodeInc/Roo-Code) (which originally evolved from [Cline](https://cline.bot/)).*
 
 <details>
   <summary>🌐 Available languages</summary>
@@ -28,11 +31,11 @@
 - [简体中文](locales/zh-CN/README.md)
 - [繁體中文](locales/zh-TW/README.md)
 - ...
-    </details>
+</details>
 
 ---
 
-## What Can Roo Code Do For YOU?
+## What Can Papermate Do For YOU?
 
 - Generate Code from natural language descriptions and specs
 - Adapt with Modes: Code, Architect, Ask, Debug, and Custom Modes
@@ -44,34 +47,31 @@
 
 ## Modes
 
-Roo Code adapts to how you work:
+Papermate adapts to how you work:
 
-- Code Mode: everyday coding, edits, and file ops
-- Architect Mode: plan systems, specs, and migrations
-- Ask Mode: fast answers, explanations, and docs
-- Debug Mode: trace issues, add logs, isolate root causes
-- Custom Modes: build specialized modes for your team or workflow
+- **Code Mode**: everyday coding, edits, and file ops
+- **Architect Mode**: plan systems, specs, and migrations
+- **Ask Mode**: fast answers, explanations, and docs
+- **Debug Mode**: trace issues, add logs, isolate root causes
+- **Custom Modes**: build specialized modes for your team or workflow
 
-Learn more: [Using Modes](https://roocodeinc.github.io/Roo-Code/basic-usage/using-modes) • [Custom Modes](https://roocodeinc.github.io/Roo-Code/advanced-usage/custom-modes)
+Learn more: [Using Modes](YOUR_DOCS_LINK_HERE/basic-usage/using-modes) • [Custom Modes](YOUR_DOCS_LINK_HERE/advanced-usage/custom-modes)
 
 ## Resources
 
-- **[Documentation](https://roocodeinc.github.io/Roo-Code/):** The official guide to installing, configuring, and mastering Roo Code.
-- **[GitHub Issues](https://github.com/RooCodeInc/Roo-Code/issues):** Report bugs and track development.
+- **[Documentation](YOUR_DOCS_LINK_HERE):** The official guide to installing, configuring, and mastering Papermate.
+- **[GitHub Issues](YOUR_GITHUB_REPO_LINK_HERE/issues):** Report bugs and track development.
 
 ---
 
-## Disclaimer
+## Project History & Disclaimer
 
-The Roo Code Extension was shut down on May 15th.
+Papermate continues the development of the open-source Roo Code extension following its discontinuation on May 15th. 
 
-- If you're looking for an alternative, check out [ZooCode](https://github.com/Zoo-Code-Org/Zoo-Code/) (a fork started by the Roo Code community) and [Cline](https://cline.bot/) (from where Roo Code originated).
-- If you were a paying user and have billing questions, please write [billing@roocode.com](mailto:billing@roocode.com).
-
-**Please note** that Roo Code, Inc does **not** make any representations or warranties regarding any code, models, or other tools provided or made available in connection with Roo Code, any associated third-party tools, or any resulting outputs. You assume **all risks** associated with the use of any such tools or outputs; such tools are provided on an **"AS IS"** and **"AS AVAILABLE"** basis. Such risks may include, without limitation, intellectual property infringement, cyber vulnerabilities or attacks, bias, inaccuracies, errors, defects, viruses, downtime, property loss or damage, and/or personal injury. You are solely responsible for your use of any such tools or outputs (including, without limitation, the legality, appropriateness, and results thereof).
+**Please note** that the Papermate contributors and maintainers do **not** make any representations or warranties regarding any code, models, or other tools provided or made available in connection with Papermate, any associated third-party tools, or any resulting outputs. You assume **all risks** associated with the use of any such tools or outputs; such tools are provided on an **"AS IS"** and **"AS AVAILABLE"** basis. Such risks may include, without limitation, intellectual property infringement, cyber vulnerabilities or attacks, bias, inaccuracies, errors, defects, viruses, downtime, property loss or damage, and/or personal injury. You are solely responsible for your use of any such tools or outputs (including, without limitation, the legality, appropriateness, and results thereof).
 
 ---
 
 ## License
 
-[Apache 2.0 © 2026 Roo Code, Inc.](./LICENSE)
+[Apache 2.0 © 2026 Papermate Contributors](./LICENSE) (Originally based on Roo Code, © 2026 Roo Code, Inc.)
