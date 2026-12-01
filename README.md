@@ -31,36 +31,7 @@
 - ...
 </details>
 
----
 
-## What Can Papermate Do For YOU?
-
-- Generate Code from natural language descriptions and specs
-- Adapt with Modes: Code, Architect, Ask, Debug, and Custom Modes
-- Refactor & Debug existing code
-- Write & Update documentation
-- Answer Questions about your codebase
-- Automate repetitive tasks
-- Utilize MCP Servers
-
-## Modes
-
-Papermate adapts to how you work:
-
-- **Code Mode**: everyday coding, edits, and file ops
-- **Architect Mode**: plan systems, specs, and migrations
-- **Ask Mode**: fast answers, explanations, and docs
-- **Debug Mode**: trace issues, add logs, isolate root causes
-- **Custom Modes**: build specialized modes for your team or workflow
-
-Learn more: [Using Modes](YOUR_DOCS_LINK_HERE/basic-usage/using-modes) • [Custom Modes](YOUR_DOCS_LINK_HERE/advanced-usage/custom-modes)
-
-## Resources
-
-- **[Documentation](YOUR_DOCS_LINK_HERE):** The official guide to installing, configuring, and mastering Papermate.
-- **[GitHub Issues](YOUR_GITHUB_REPO_LINK_HERE/issues):** Report bugs and track development.
-
----
 
 ## Project History & Disclaimer
 
