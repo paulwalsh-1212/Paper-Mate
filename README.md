@@ -2,8 +2,7 @@
 
 
 # Papermate
-
-> Your AI-Powered Dev Team, Right in Your Editor
+CLI based coding agent. 
 
 *Papermate is an active community continuation and fork of [Roo Code](https://github.com/RooCodeInc/Roo-Code) (which originally evolved from [Cline](https://cline.bot/)).*
 
@@ -35,7 +34,7 @@
 
 ## Project History & Disclaimer
 
-Papermate continues the development of the open-source Roo Code extension following its discontinuation on May 15th. 
+Papermate continues the development of the open-source Roo Code extension following its discontinuation on May 15th, 2026. 
 
 **Please note** that the Papermate contributors and maintainers do **not** make any representations or warranties regarding any code, models, or other tools provided or made available in connection with Papermate, any associated third-party tools, or any resulting outputs. You assume **all risks** associated with the use of any such tools or outputs; such tools are provided on an **"AS IS"** and **"AS AVAILABLE"** basis. Such risks may include, without limitation, intellectual property infringement, cyber vulnerabilities or attacks, bias, inaccuracies, errors, defects, viruses, downtime, property loss or damage, and/or personal injury. You are solely responsible for your use of any such tools or outputs (including, without limitation, the legality, appropriateness, and results thereof).
 
