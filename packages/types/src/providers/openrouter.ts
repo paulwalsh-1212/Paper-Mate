@@ -89,4 +89,5 @@ export const OPEN_ROUTER_REASONING_BUDGET_MODELS = new Set([
 	"google/gemini-2.5-flash-preview-05-20:thinking",
 	"deepseek/deepseek-v4.1-flash",
 	"moonshotai/kimi-k3.1-pro",
+	"openai/gpt-6.2-astra",
 ])
