@@ -1,0 +1,204 @@
+name: '✨ Roo Code'
+
+on:
+  issue_comment:
+    types: [created]
+
+jobs:
+  implement:
+    name: Run Roo in feature mode
+    if: startsWith(github.event.comment.body, '/roo-code')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+
+    # Opt-in to Node.js 24 for actions in this job
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Resolve feature branch for this issue
+        id: branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          BRANCH=$(git ls-remote --heads origin \
+            | grep "refs/heads/feature-mode/${ISSUE}-" \
+            | head -1 \
+            | awk '{print $2}' \
+            | sed 's|refs/heads/||')
+          if [ -z "$BRANCH" ]; then
+            echo "No feature-mode branch found for issue #${ISSUE}. Creating one now."
+            TITLE=$(gh issue view "$ISSUE" --json title --jq '.title')
+            SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//' | cut -c1-50)
+            BRANCH="feature-mode/${ISSUE}-${SLUG}"
+            git checkout -b "$BRANCH"
+            git push origin "$BRANCH"
+            echo "Created and pushed branch: $BRANCH"
+          fi
+          echo "branch_name=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "Resolved branch: $BRANCH"
+
+      - name: Checkout feature branch
+        env:
+          BRANCH: ${{ steps.branch.outputs.branch_name }}
+        run: git checkout "$BRANCH"
+
+      - name: Fetch full issue context
+        id: context
+        uses: actions/github-script@v7.0.1
+        with:
+          script: |
+            const issue = await github.rest.issues.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+
+            const history = comments.data
+              .map(c => `${c.user.login}: ${c.body}`)
+              .join('\n---\n');
+
+            const instruction = context.payload.comment.body
+              .replace('/roo-code', '')
+              .trim();
+
+            const fullPrompt = [
+              `# GitHub Issue #${issue.data.number}: ${issue.data.title}`,
+              '',
+              issue.data.body || '(no description)',
+              '',
+              '# Comment History',
+              history || '(no prior comments)',
+              '',
+              '# Implementation Instruction',
+              instruction || 'Implement this feature fully following existing client-side React conventions in the project.',
+            ].join('\n');
+
+            core.setOutput('full_prompt', fullPrompt);
+
+      - name: Install Roo CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/paulwalsh-1212/Paper-Mate/main/apps/cli/install.sh | sh
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Write context file
+        env:
+          FULL_PROMPT: ${{ steps.context.outputs.full_prompt }}
+        run: printf '%s' "$FULL_PROMPT" > /tmp/full_context.txt
+
+      - name: Run Roo in feature mode
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          PREAMBLE='Implement the feature described in the following context for this Client-Side Rendered (CSR) React application. Follow all existing project conventions: inspect package.json to identify the package manager and bundler (e.g., Vite, Webpack), use idiomatic React (functional components, standard or custom hooks), preserve existing UI component structure (e.g., in src/components or src/pages), and maintain strict TypeScript types. Read existing files before modifying them.'
+
+          {
+            printf '%s\n\n' "$PREAMBLE"
+            cat /tmp/full_context.txt
+          } > /tmp/roo_prompt.txt
+          
+          roo \
+            --print \
+            --prompt-file /tmp/roo_prompt.txt \
+            --mode "feature-mode" \
+            --provider "openrouter" \
+            --model "openai/gpt-6.2-astra" \
+            --api-key "$OPENROUTER_API_KEY"
+
+      - name: Commit and push implementation
+        id: push
+        env:
+          BRANCH: ${{ steps.branch.outputs.branch_name }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config --global user.name "Roo Code"
+          git config --global user.email "roo-code@users.noreply.github.com"
+          git add -A -- ':!.github/workflows'
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "feat: implement feature for issue #${ISSUE}"
+            git push origin "$BRANCH"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Pushed implementation to $BRANCH"
+          fi
+      - name: Mark draft PR ready for review
+        if: steps.push.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ steps.branch.outputs.branch_name }}
+        run: |
+          PR=$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')
+          if [ -n "$PR" ]; then
+            gh pr ready "$PR" 2>/devnull || true
+            echo "Marked PR #$PR as ready for review"
+          fi
+
+      - name: Post implementation summary on issue
+        uses: actions/github-script@v7.0.1
+        with:
+          script: |
+            const branch = "${{ steps.branch.outputs.branch_name }}";
+            const issue = context.issue.number;
+            const changed = "${{ steps.push.outputs.changed }}";
+            const prList = await github.rest.pulls.list({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              head: `${context.repo.owner}:${branch}`,
+              state: 'open',
+            });
+            const pr = prList.data[0];
+            const prLink = pr
+              ? `**Pull Request:** [#${pr.number} ${pr.title}](${pr.html_url})`
+              : '_(no open PR found — run Feature Mode to create one)_';
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue,
+              body: changed === 'true'
+                ? [
+                    '### ✨ Feature Implementation Complete',
+                    '',
+                    `Roo has implemented the feature for your React CSR app and pushed changes to the branch.`,
+                    '',
+                    `**Branch:** \`${branch}\``,
+                    prLink,
+                    '',
+                    'Please review the PR and merge when ready.',
+                  ].join('\n')
+                : [
+                    '### ✨ Roo Code ran — no file changes detected',
+                    '',
+                    `**Branch:** \`${branch}\``,
+                    '',
+                    'Roo completed without modifying any files. Check the workflow logs for details.',
+                  ].join('\n'),
+            });
